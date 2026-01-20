@@ -1,5 +1,5 @@
 [phases.setup]
-nixPkgs = ["nodejs_20", "npm-9_x"]
+nixPkgs = ["nodejs_22"]
 
 [phases.install]
 cmds = ["npm ci --legacy-peer-deps"]
@@ -8,5 +8,5 @@ cmds = ["npm ci --legacy-peer-deps"]
 cmds = ["npx prisma generate", "npm run build"]
 
 [start]
-cmd = "node --experimental-specifier-resolution=node ./node_modules/@remix-run/serve/dist/cli.js ./build/server/index.js"
+cmd = "npm run start"
 
