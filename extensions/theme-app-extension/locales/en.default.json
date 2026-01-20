@@ -1,0 +1,20 @@
+{
+  "ai_hero_image": {
+    "name": "AI Hero Image",
+    "settings": {
+      "image": "Hero Image",
+      "product_id": "Product ID (optional)",
+      "image_position": "Image Position",
+      "height": "Height"
+    }
+  },
+  "ai_product_image": {
+    "name": "AI Product Image",
+    "settings": {
+      "product": "Product",
+      "image_size": "Image Size",
+      "show_loading": "Show Loading State"
+    }
+  }
+}
+

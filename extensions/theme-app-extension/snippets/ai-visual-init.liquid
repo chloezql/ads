@@ -1,0 +1,26 @@
+{% comment %}
+  AI Ads Generator - Initialization Snippet
+  在主题中引入以启用 AI 广告图片生成
+{% endcomment %}
+
+{% if settings.enabled %}
+  <script src="{{ 'ai-ads-generator.js' | asset_url }}" defer></script>
+  
+  <script>
+    // Pass configuration from Liquid to JavaScript
+    window.AIVisualConfig = {
+      enabled: {{ settings.enabled | json }},
+      loadingStyle: {{ settings.loading_style | json }},
+      timeoutMs: {{ settings.timeout_ms | json }},
+      shopDomain: {{ shop.permanent_domain | json }},
+      pageType: {% if template.name == 'index' %}'home'{% elsif template.name == 'product' %}'product'{% elsif template.name == 'collection' %}'collection'{% else %}'other'{% endif %},
+      {% if product %}
+      productId: {{ product.id | json }},
+      productHandle: {{ product.handle | json }},
+      productImage: {{ product.featured_image | image_url: width: 1200 | json }},
+      {% endif %}
+    };
+  </script>
+{% endif %}
+
+

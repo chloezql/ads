@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Shopify Session Storage
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+}
+
+// Store product sync status and processed image URLs
+model Product {
+  id              String   @id
+  shopDomain      String
+  title           String
+  description     String?
+  handle          String
+  imageUrl        String?
+  vectorId        String?  // Pinecone vector ID
+  syncedAt        DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([shopDomain])
+  @@index([vectorId])
+}
+
+// Cache generated images to avoid repeated fal.ai calls
+model GeneratedImage {
+  id            String   @id @default(cuid())
+  productId     String
+  contextHash   String   // Hash of full context (UTM, time, weather, etc.)
+  imageUrl      String
+  prompt        String
+  createdAt     DateTime @default(now())
+  expiresAt     DateTime // 1 hour TTL
+
+  @@unique([productId, contextHash])
+  @@index([expiresAt])
+}
+
+// Cache customer preferences to avoid repeated Storefront API calls
+model CustomerPreference {
+  id          String   @id @default(cuid())
+  customerId  String
+  shopDomain  String
+  preferences String   // JSON serialized CustomerPreferences
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([customerId, shopDomain])
+  @@index([shopDomain])
+}
+
+// Store shop-specific settings including Storefront API token
+model ShopSettings {
+  id                      String   @id @default(cuid())
+  shopDomain              String   @unique
+  storefrontAccessToken   String?  // For Storefront API access
+  enabled                 Boolean  @default(true)
+  defaultLoadingStyle     String   @default("blur")
+  timeoutMs               Int      @default(5000)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}

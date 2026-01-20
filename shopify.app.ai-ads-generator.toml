@@ -1,0 +1,24 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "69b7a611a6e582f517da42701eacd611"
+name = "AI Ads Generator"
+application_url = "https://26674644d43d.ngrok-free.app"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-04"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_content,read_products,write_app_proxy,write_products"
+
+[auth]
+redirect_urls = [ ]
+
+[app_proxy]
+url = "/api/public"
+subpath = "ai-visual"
+prefix = "apps"

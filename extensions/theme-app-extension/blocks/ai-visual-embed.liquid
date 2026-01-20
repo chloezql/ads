@@ -1,0 +1,41 @@
+{% comment %}
+  AI Ads Generator - App Embed Block
+  让主题加载 AI Ads Generator 脚本
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "AI Ads Generator",
+  "target": "head",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "启用 AI Ads 生成",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "debug",
+      "label": "开启调试日志",
+      "default": false
+    }
+  ]
+}
+{% endschema %}
+
+{% if block.settings.enabled %}
+<script src="{{ 'ai-ads-generator.js' | asset_url }}" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.AIVisualGenerator) {
+      {% if block.settings.debug %}
+      window.AIVisualGenerator.config.debug = true;
+      console.log('[AI Ads] Debug mode enabled');
+      {% endif %}
+    }
+  });
+</script>
+{% endif %}
+

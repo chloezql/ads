@@ -1,0 +1,133 @@
+{% comment %}
+  AI Ads Generator - Product Image Block
+  依据访客上下文替换商品图片
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "AI Product Image",
+  "target": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "产品"
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "图片尺寸",
+      "options": [
+        { "value": "small", "label": "小" },
+        { "value": "medium", "label": "中" },
+        { "value": "large", "label": "大" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_loading",
+      "label": "显示加载状态",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
+
+{% assign image_width = 800 %}
+{% if block.settings.image_size == 'small' %}
+  {% assign image_width = 400 %}
+{% elsif block.settings.image_size == 'medium' %}
+  {% assign image_width = 600 %}
+{% endif %}
+
+{% assign current_product = block.settings.product | default: product %}
+
+<style>
+  .ai-product-image-container {
+    position: relative;
+    width: 100%;
+  }
+
+  .ai-product-image {
+    width: 100%;
+    height: auto;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+  }
+
+  .ai-product-image.loading {
+    filter: blur(8px);
+    opacity: 0.8;
+  }
+
+  .ai-product-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: none;
+  }
+
+  .ai-product-spinner {
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    border-top-color: #333;
+    animation: product-spin 0.8s linear infinite;
+  }
+
+  @keyframes product-spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+{% if current_product and current_product.featured_image %}
+  <div 
+    class="ai-product-image-container" 
+    data-ai-visual-product
+    data-product-id="{{ current_product.id }}"
+    data-product-handle="{{ current_product.handle }}"
+  >
+    <img 
+      class="ai-product-image" 
+      src="{{ current_product.featured_image | image_url: width: image_width }}"
+      alt="{{ current_product.title | escape }}"
+      data-original-src="{{ current_product.featured_image | image_url: width: image_width }}"
+      loading="lazy"
+      width="{{ image_width }}"
+      height="{{ image_width }}"
+    >
+    {% if block.settings.show_loading %}
+      <div class="ai-product-loader">
+        <div class="ai-product-spinner"></div>
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    (function() {
+      // Load main script if not already loaded
+      if (!window.AIVisualGenerator && !document.querySelector('script[src*="ai-ads-generator.js"]')) {
+        var script = document.createElement('script');
+        script.src = '{{ "ai-ads-generator.js" | asset_url }}';
+        script.onload = function() {
+          if (window.AIVisualGenerator) {
+            window.AIVisualGenerator.config.debug = true;
+            window.AIVisualGenerator.initProductImage(
+              document.querySelector('[data-ai-visual-product][data-product-id="{{ current_product.id }}"]')
+            );
+          }
+        };
+        document.head.appendChild(script);
+      } else if (window.AIVisualGenerator) {
+        window.AIVisualGenerator.initProductImage(
+          document.querySelector('[data-ai-visual-product][data-product-id="{{ current_product.id }}"]')
+        );
+      }
+    })();
+  </script>
+{% endif %}
+
+

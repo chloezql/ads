@@ -1,0 +1,40 @@
+# Learn more about configuring your Theme App Extension:
+# https://shopify.dev/docs/apps/app-extensions/theme-extensions
+
+api_version = "2024-10"
+uid = "d71b01d3-dccb-3d16-1c2a-cc7818e5e0932046a4f7"
+type = "theme_app_extension"
+
+[settings]
+  [[settings.fields]]
+    key = "enabled"
+    type = "checkbox"
+    name = "启用 AI 图片生成"
+    default = true
+
+  [[settings.fields]]
+    key = "loading_style"
+    type = "select"
+    name = "加载样式"
+    default = "blur"
+    [[settings.fields.options]]
+      value = "blur"
+      label = "模糊效果"
+    [[settings.fields.options]]
+      value = "skeleton"
+      label = "骨架屏"
+    [[settings.fields.options]]
+      value = "none"
+      label = "无"
+
+  [[settings.fields]]
+    key = "timeout_ms"
+    type = "range"
+    name = "超时时间 (毫秒)"
+    default = 5000
+    min = 2000
+    max = 10000
+    step = 500
+    unit = "ms"
+
+
